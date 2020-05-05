@@ -1,5 +1,93 @@
 ## Contexte
 
+## Configuration
+
+### import_config
+
+#### dataset_file_delimiter
+- `optionnel`
+- valeur par défaut au moment de l'import: `;`
+- exemple:
+```
+"dataset_file_delimiter": ","
+```
+
+#### place_fields_set
+- `optionnel`
+- exemple:
+```
+"place_fields_set": [
+  {
+    "place_field": "has_label_fs",
+    "value": true
+  }
+]
+```
+
+#### place_fields_mapping_auto
+- `optionnel`
+- exemple:
+```
+"place_fields_mapping_auto": [
+  {
+    "place_field": "name",
+    "file_field": "lib_france_services"
+  },
+  {
+    "place_field": "contact_email",
+    "file_field": "CONTACT.MAIL"
+  }
+]
+```
+
+#### place_fields_mapping_boolean
+- `optionnel`
+- exemple:
+```
+"place_fields_mapping_boolean": [
+  {
+    "place_field": "is_itinerant",
+    "file_field": "ITINERANCE"
+  }
+]
+```
+
+#### place_fields_mapping_process
+- `optionnel`
+- exemple:
+```
+"place_fields_mapping_process": [
+  {
+    "place_field": "address_raw",
+    "file_field": ["ADRESSE", "code_postal", "lib_com"]
+  },
+  {
+    "place_field": "contact_phone_raw",
+    "file_field": "TELEPHONE"
+  },
+  {
+    "place_field": "opening_hours_raw",
+    "file_field": "horaires" # ["h_lundi", "h_mardi", "h_mercredi", "h_jeudi", "h_vendredi", "h_samedi"]
+  }
+]
+```
+
+#### place_fields_mapping_additional_information
+- `optionnel`
+- exemple:
+```
+"place_fields_mapping_additional_information": [
+  {
+    "place_field": "matricule",
+    "file_field": "MATRICULE"
+  },
+  {
+    "place_field": "complement_address",
+    "file_field": "COMPLEMENT.D.ADRESSE"
+  }
+]
+```
+
 ## Expliquer les étapes
 
 1. Télécharger le jeu de donnée (dataset) dans le dossier data
