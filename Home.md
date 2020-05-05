@@ -1,1 +1,3 @@
-Welcome to the Aidants_Connect_Carto wiki!
+Ce wiki permet de documenter certains aspects du projet et du code.
+
+Rappel: ce projet est en cours de développement, rien n'est définitif :)
