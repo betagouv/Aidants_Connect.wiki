@@ -1,7 +1,7 @@
 ## Le trouver
 
-- en code Python: [models.py](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/aidants_connect_carto/apps/core/models.py)
-- en texte (Markdown): [documentation/models.md](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/aidants_connect_carto/apps/core/documentation/models.md)
+- en code Python: [models.py](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/aidants_connect_carto/apps/core/listing_models.py)
+- en texte (Markdown): [documentation/listing_models.md](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/aidants_connect_carto/apps/core/documentation/models.md)
 - en image (PNG): [documentation/graph_models_with_fields.png](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/aidants_connect_carto/apps/core/documentation/graph_models_with_fields.png) & [documentation/graph_models_without_fields.png](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/aidants_connect_carto/apps/core/documentation/graph_models_without_fields.png)
 
 ## Générer en Markdown
@@ -13,7 +13,7 @@
 ### Commande
 
 ```
-python manage.py listing_models --app core --format md --output aidants_connect_carto/apps/core/documentation/models.md
+python manage.py listing_models --app core --format md --output aidants_connect_carto/apps/core/documentation/listing_models.md
 ```
 
 ### Améliorations
