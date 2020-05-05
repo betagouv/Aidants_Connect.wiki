@@ -1,6 +1,6 @@
 ## Le trouver
 
-- en texte (Markdown): [models.md](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/aidants_connect_carto/apps/core/documentation/models.md)
+- en texte (Markdown): [aidants_connect_carto/apps/core/documentation/models.md](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/aidants_connect_carto/apps/core/documentation/models.md)
 - en code Python: [aidants_connect_carto/apps/core/models.py](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/aidants_connect_carto/apps/core/models.py)
 
 ## Le générer
