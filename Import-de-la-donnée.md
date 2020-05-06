@@ -2,7 +2,7 @@
 
 Pouvoir rajouter des jeux de données de diverses sources, au format csv.
 
-Fichier csv --> config d'import en JSON --> ajout des lieux dans la base de donnée
+Fichier csv --> config d'import en `JSON` --> stockage de la config dans un objet `DataSource` --> ajout des lieux dans la base de donnée
 
 ## Configuration
 
