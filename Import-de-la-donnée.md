@@ -11,12 +11,19 @@ Fichier csv --> config d'import en `JSON` --> stockage de la config dans un obje
 3. Créer dans le même dossier un fichier de config.json qui va définir la configuration de l'import des lieux (marche seulement pour des lieux uniquement, pas encore pour des lieux qui ont des services)
 4. Créer une nouvelle entrée `DataSource` dans la base de donnée, avec les champs du config.json
 5. Lancer la management commande d'import du dataset (en mettant l'id de la datasource créée à l'étape précedente)
+```
+python manage.py load_data_source_csv --id 11
+```
 
-L'étape 3 est "intermédiaire/optionnelle" pour pouvoir construire la config d'import. le fichier config.json ne sera pas utilisé par la suite, car son contenu servira a créer une instance DataSource.
+Note: l'étape 3 est "intermédiaire/optionnelle" pour pouvoir construire la config d'import. le fichier config.json ne sera pas utilisé par la suite, car son contenu servira a créer une instance DataSource.
 
 ## Configuration
 
 ### import_config
+
+Objet JSON qui contient plusieurs clés (détaillées ci-dessous). Chaque clé correspond à une facon de processer le ou les champs du fichier.
+- `place_field`: le champs correspondant dans le modèle `Place`
+- `file_field` ou `value`: le champs correspondant dans le fichier csv, ou la valeur à mettre par défaut
 
 #### dataset_file_delimiter
 - `optionnel`
