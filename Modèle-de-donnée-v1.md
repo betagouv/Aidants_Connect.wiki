@@ -1,0 +1,32 @@
+# Modèle de donnée v1
+
+Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Connect_Carto/wiki/Mod%C3%A8le-de-donn%C3%A9e-(code))
+
+## Champs clés
+
+- nom du lieu
+- type du lieu
+- adresse complète (en 1 ou plusieurs champs)
+- itinérant ? si oui avec un champs libre pour indiquer les détails
+- numéro de téléphone
+- email
+- site web
+- horaires d'ouverture (accès public)
+- services proposés
+- labels: France Service, Aidants Connect, APTIC, ...
+
+## Champs moins prioritaires
+
+- description du lieu
+- siret
+- page facebook du lieu
+- équipement à disposition
+- public cible
+- conditions d'accès (libre, adhérents, sur rendez-vous)
+- tarif
+
+## Détails des champs clés
+
+## Questions en suspens
+
+Si un lieu offre plusieurs services, comment avoir des public cibles/conditions d'accès/tarifs spécifiques au service ?
