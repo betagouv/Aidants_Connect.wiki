@@ -7,7 +7,7 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 # Champs clés
 
 - [nom du lieu](#nom-du-lieu)
-- type du lieu
+- [type de lieu](#type-de-lieu)
 - adresse complète (en 1 ou plusieurs champs)
 - itinérant ? si oui avec un champs libre pour indiquer les détails
 - numéro de téléphone
@@ -31,7 +31,27 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 
 ## nom du lieu
 
-Exemple de nom de colonne: `name` ou `nom`
+|||
+|-|-|
+|Nom actuel du champ|`name`|
+|Type de valeur|chaine de caractère|
+|Exemple de valeur|`Médiathèque d'Oullins`|
+
+## type de lieu
+
+|||
+|-|-|
+|Nom actuel du champ|`type`|
+|Type de valeur|chaine de caractère dans une seule colonne|
+|Exemple de valeur|`Médiathèque d'Oullins`|
+
+## adresse du lieu
+
+|||
+|-|-|
+|Nom actuel du champ|`address_raw` pour l'adresse brute fournie dans le CSV<br/>|
+|Type de valeur|chaine de caractère, dans une ou plusieurs colonnes|
+|Exemple de valeur|`Médiathèque d'Oullins`|
 
 # Questions en suspens
 
