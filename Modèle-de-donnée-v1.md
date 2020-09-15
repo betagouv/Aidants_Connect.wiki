@@ -259,17 +259,27 @@ Si un lieu offre plusieurs services, comment avoir des public cibles/conditions 
 
 # Exemple complet
 
-Fichier csv
+1. Fichier csv
 
-|||||
-|-|-|-|-|
-|||||
+|Nom de la structure|Typologie|Adresse complète|Téléphone|horaires téléphone|Courriel|Site web|Horaires d'ouverture de la structure|Publics spécifiques|Accès aux services|Type d'accompagnement|
+|-|-|-|-|-|-|-|-|-|-|-|
+||bibliothèque|5 Avenue de la République 38000 Grenoble|0102030405|Seulement l'après-midi|exemple@email.fr|https://societenumerique.gouv.fr/|du lundi au vendredi de 10h à 18h|Tout public, Allocataires CAF|inscriptions obligatoires|Individuel, Collectif|
 
-Fichier de "mapping"
+2. Fichier de "mapping"
 
 |champ du csv|champ du modèle de donnée générique|
 |-|-|
-|||
+|Nom de la structure|name|
+|Typologie|type|
+|Adresse complète|address_raw --> address fields|
+|Téléphone|contact_phone_raw --> contact_phone|
+|horaires téléphone|contact_phone_details|
+|Courriel|contact_email|
+|Site web|contact_website|
+|Horaires d'ouverture de la structure|opening_hours_raw --> opening_hours_osm_format|
+|Publics spécifiques|target_audience_raw --> target_audience|
+|Accès aux services|support_access|
+|Type d'accompagnement|support_mode|
 
 # Aller plus loin
 
