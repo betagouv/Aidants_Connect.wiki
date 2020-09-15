@@ -29,9 +29,10 @@ présenter une première version du modèle de donnée générique : les champs 
 - [tarifs](#tarifs)
 - [accessibilité (personnes à mobilité réduite, ...)](#accessibilité)
 - [siret](#siret)
-- [itinérant](#itinérant)
+- [statut (public, privé, ...)](#statut)
+- [nature juridique](#nature-juridique)
+- [itinérant ?](#itinérant)
 - [contact : page facebook](#contact--page-facebook)
-
 
 
 # Détails des champs clés
@@ -46,7 +47,7 @@ présenter une première version du modèle de donnée générique : les champs 
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|`type`|chaine de caractère, avec mapping|- `epn`|**UNE SEULE valeur possible**<br>- Centre social<br>- Organisme de sécurité sociale (CAF, CPAM, CARSAT, MSA...)<br>- Tiers-lieu & coworking, FabLab<br>- Association<br>- Maison de quartier<br>- Point Information Médiation Multi Services (PIMMS)<br>- Maison de Service au Public (MSAP)<br>- Bibliothèque - Médiathèque<br>- Organisme de formations<br>- Pôle Emploi<br>- Commune (Ville, CCAS, Centre Culturel...)<br>- Intercommunalité (EPCI)<br>- Administration - Collectivité territoriale<br>- Département (UTPAS, MDS, MDSI, UTAS...)<br>- Préfecture, Sous-Préfecture<br>- Autre, Inconnu|
+|`type`|chaine de caractère, avec mapping|- `EPN`<br>- `msap`<br>- `Médiathèque`|**UNE SEULE valeur possible**<br>- Centre social<br>- Organisme de sécurité sociale (CAF, CPAM, CARSAT, MSA...)<br>- Tiers-lieu & coworking, FabLab<br>- Association<br>- Maison de quartier<br>- Point Information Médiation Multi Services (PIMMS)<br>- Maison de Service au Public (MSAP)<br>- Bibliothèque - Médiathèque<br>- Organisme de formations<br>- Pôle Emploi<br>- Commune (Ville, CCAS, Centre Culturel...)<br>- Intercommunalité (EPCI)<br>- Administration - Collectivité territoriale<br>- Département (UTPAS, MDS, MDSI, UTAS...)<br>- Préfecture, Sous-Préfecture<br>- Autre, Inconnu|
 
 ## adresse du lieu
 
@@ -82,7 +83,7 @@ présenter une première version du modèle de donnée générique : les champs 
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|- `opening_hours_raw` (champ pour les horaires bruts fournie dans le CSV)|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `Du lundi au vendredi de 8h30 à 12h et de 14h à 17h30` (1 colonne)<br>- `9h - 18h`, `14h00 à 18h30`, `9h - 18h`, `fermé` (plusieurs colonnes, Lundi, Mardi, ...)|
+|- `opening_hours_raw` (champ pour les horaires bruts fournie dans le CSV)|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `Du lundi au vendredi de 8h30 à 12h et de 14h à 17h30` (1 colonne)<br>- `9h - 18h`, `14h00 à 18h30`, `9h - 18h`, `fermé` (plusieurs colonnes : Lundi, Mardi, ...)|
 
 ⚙️ champ post-processing : `opening_hours_osm_format` (format de l'horaire au format OpenStreetMap, qui permet de générer facilement les horaires de la semaine, savoir si le lieu est ouvert maintenant, etc...). Exemples : `Mo-Fr 09:00-19:00`, `Mo-Th 08:00-18:00; Fr 10:00-18:00; Sa 08:30-12:30`
 
@@ -90,13 +91,40 @@ présenter une première version du modèle de donnée générique : les champs 
 
 ## services proposés
 
-TODO
-équipements à disposition
+📝 à définir
+
+Exemple de services : 
+```
+Accès à un équipement informatique
+Accompagnement aux démarches administratives en ligne
+Évaluation de compétences numériques
+Acquisition de compétences numériques
+Vente de matériel informatique
+Stockage numérique sécurisé
+Pratiquer des activités récréatives numériques
+```
+
+Exemple d'équipements à disposition : 
+```
+Ordinateur (fixe ou portable)
+Réseau Wifi
+Imprimante
+Borne CAF
+Scanner
+Tablette
+...
+```
 
 ## labels
 
-TODO
+📝 à définir
 
+```
+France Service
+Aidants Connect
+APTIC
+...
+```
 
 # Détails des champs secondaires
 
@@ -114,7 +142,7 @@ TODO
 
 ⚙️ champ après mapping: `target_audience`
 
-ℹ️ Information au niveau du lieu. Le champs pour être différent à la maille service.
+ℹ️ Information au niveau du lieu. Le champs peut être différent à la maille service.
 
 ## modalités d'accès
 
@@ -124,7 +152,7 @@ TODO
 
 ⚙️ champ après mapping: `support_access`
 
-ℹ️ Information au niveau du lieu. Le champs pour être différent à la maille service.
+ℹ️ Information au niveau du lieu. Le champs peut être différent à la maille service.
 
 ## modalités d'accompagnement
 
@@ -134,7 +162,7 @@ TODO
 
 ⚙️ champ après mapping: `support_mode`
 
-ℹ️ Information au niveau du lieu. Le champs pour être différent à la maille service.
+ℹ️ Information au niveau du lieu. Le champs peut être différent à la maille service.
 
 ## tarifs
 
@@ -142,12 +170,16 @@ TODO
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`is_free`|vrai ou faux|faux si la colonne n'est pas vide|
+|`is_free`|vrai ou faux|généré automatiquement, `faux` si la colonne n'est pas vide|
 |`price_details`|chaine de caractère libre|- `Gratuit pour les adhérents`|
 
 ## accessibilité
 
-TODO
+|Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
+|-|-|-|-|
+|- `accessibility_raw` (champ pour l'accessibilité brut fournie dans le CSV)|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- (📝 à définir)|
+
+⚙️ champ après mapping: `accessibility`
 
 ## siret
 
@@ -155,13 +187,25 @@ TODO
 |-|-|-|
 |`siret`|chaine de caractère libre|- ``|
 
+## statut
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
+|-|-|-|-|
+|`status`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Centre social<br>- Public<br>- Privé à but lucratif (entreprises, auto-entrepreneurs, SCOP, SCIC...)<br>- Privé à but non lucratif (association, ONG...)<br>- Public / Privé<br>- Autre, Inconnu|
+
+## nature juridique
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
+|-|-|-|-|
+|`legal_entity_type`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Association<br>- Collectivité locale ou territoriale<br>- Coopérative d'Activités et d'Entrepreneur·es (CAE)<br>- Établissement public de coopération intercommunale (EPCI)<br>- Établissement public à caractère industriel et commercial (EPIC)<br>- Établissement public à caractère scientifique, culturel et professionnel (EPSCP)<br>- Groupement d'intérêt public (GIP)<br>- Société par actions simplifiée (SAS)<br>- Société à responsabilité limitée (SARL)<br>- Société par actions simplifiée unipersonnelle (SASU)<br>- société coopérative d’intérêt collectif (SCIC)<br>- Société coopérative et participative (SCOP)<br>- Société publique locale (SPL)<br>- Autre, Inconnu|
+
 ## itinérant
 
 > Si le lieu est itinérant, l'indiquer dans le csv dans une colonne spécifique, avec les détails (texte libre).
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`is_itinerant`|vrai ou faux|vrai si la colonne n'est pas vide|
+|`is_itinerant`|vrai ou faux|généré automatiquement, `vrai` si la colonne n'est pas vide|
 |`itinerant_details` (si `itinerant_details` est vrai)|chaine de caractère|- ``|
 
 ## contact : page facebook
