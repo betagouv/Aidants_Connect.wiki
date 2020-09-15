@@ -278,9 +278,9 @@ Si un lieu offre plusieurs services, comment avoir des public cibles/conditions 
 
 |Nom de la structure|Typologie|Adresse complète|Téléphone|horaires téléphone|Courriel|Site web|Horaires d'ouverture de la structure|Publics spécifiques|Accès aux services|Type d'accompagnement|
 |-|-|-|-|-|-|-|-|-|-|-|
-||bibliothèque|5 Avenue de la République 38000 Grenoble|0102030405|Seulement l'après-midi|exemple@email.fr|https://societenumerique.gouv.fr/|du lundi au vendredi de 10h à 18h|Tout public, Allocataires CAF|inscriptions obligatoires|Individuel, Collectif|
+|Bibliothèque municipale de Castelculier|bibliothèque|5 Avenue de la République 38000 Grenoble|0102030405|Seulement l'après-midi|exemple@email.fr|https://societenumerique.gouv.fr/|du lundi au vendredi de 10h à 18h|Tout public, Allocataires CAF|inscriptions obligatoires|Individuel, Collectif|
 
-2. Fichier de "mapping"
+2. Fichier de mapping
 
 |champ du csv|champ du modèle de donnée générique|
 |-|-|
