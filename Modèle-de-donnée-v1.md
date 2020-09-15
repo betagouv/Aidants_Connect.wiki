@@ -57,13 +57,13 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`contact_email`|chaine de caractère au format email|- ``|
+|`contact_email`|chaine de caractère au format email|- `mairie-stmartin-bois@wanadoo.fr`|
 
 ## contact : site web
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`contact_website_url`|chaine de caractère au format url|- ``|
+|`contact_website_url`|chaine de caractère au format url|- `https://www.mairie-begles.fr/accueil-jeunesse/`|
 
 # Détails des champs secondaires
 
@@ -71,7 +71,7 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`contact_facebook_url`|chaine de caractère au format url|- ``|
+|`contact_facebook_url`|chaine de caractère au format url|- `https://www.facebook.com/lacali.jeunesse`|
 
 > Il y a aussi `contact_twitter_url` et `contact_youtube_url`. Vous avez un autre lien à rajouter ? dites-le nous !
 
