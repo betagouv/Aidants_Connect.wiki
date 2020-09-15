@@ -31,29 +31,45 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 
 ## nom du lieu
 
-|||
-|-|-|
-|Nom actuel du champ|`name`|
-|Type de valeur|chaine de caractère|
-|Exemple de valeur|`Médiathèque d'Oullins`|
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|`name`|chaine de caractère libre|- `Médiathèque d'Oullins`|
 
 ## type de lieu
 
-|||
-|-|-|
-|Nom actuel du champ|`type`|
-|Type de valeur|chaine de caractère dans une seule colonne|
-|Exemple de valeur|`Médiathèque d'Oullins`|
+|Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
+|-|-|-|-|
+|`type`|chaine de caractère, avec mapping|- `epn`|- Centre social<br>- Organisme de sécurité sociale (CAF, CPAM, CARSAT, MSA...)<br>- Tiers-lieu & coworking, FabLab<br>- Association<br>- Maison de quartier<br>- Point Information Médiation Multi Services (PIMMS)<br>- Maison de Service au Public (MSAP)<br>- Bibliothèque - Médiathèque<br>- Organisme de formations<br>- Pôle Emploi<br>- Commune (Ville, CCAS, Centre Culturel...)<br>- Intercommunalité (EPCI)<br>- Administration - Collectivité territoriale<br>- Département (UTPAS, MDS, MDSI, UTAS...)<br>- Préfecture, Sous-Préfecture<br>- Autre, Inconnu|
 
 ## adresse du lieu
 
-|||
-|-|-|
-|Nom actuel du champ|`address_raw` pour l'adresse brute fournie dans le CSV<br/>|
-|Type de valeur|chaine de caractère, dans une ou plusieurs colonnes|
+|Nom actuel du champ|Type de valeur|Exemple de valeur|
+|-|-|-|
+|`address_raw` (pour l'adresse brute fournie dans le CSV)<br/>|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|
 |Exemple de valeur|`Médiathèque d'Oullins`|
 
-# Questions en suspens
+# Questions / réponses
+
+## chaine de caractère avec mapping ?
+
+Le champ doit rentrer dans une liste prédéfinie. Il est possible de ne pas avoir exactement le même nom, pour cela un fichier de mapping sera disponible pour rattacher le nom à une des valeur de la liste.
+
+Exemples : 
+- type de lieu : `Espace de coworking` dans le csv --> `Tiers-lieu & coworking, FabLab` dans la carto nationale
+
+## chaine de caractère dans une ou plusieurs colonnes ?
+
+Exemples : 
+- adresse du lieu : 
+
+## chaine de caractère avec post-processing ?
+
+Le champ va être ensuite processé par l'application, en utilisant un script ou une API externe, afin de récupérer d'avantage d'informations.
+
+Exemples : 
+- adresse du lieu : 
+
+## Questions en suspens
 
 Si un lieu offre plusieurs services, comment avoir des public cibles/conditions d'accès/tarifs spécifiques au service ?
 
