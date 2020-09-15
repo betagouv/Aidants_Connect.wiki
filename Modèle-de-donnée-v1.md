@@ -1,6 +1,6 @@
 # But de ce document
 
-présenter une première version du modèle de donnée générique : les champs clés ainsi que leur format.
+Présenter une première version du modèle de donnée générique : les champs clés ainsi que leur format.
 > - Le nom des colonnes des fichier csv est flexible, il suffira ensuite de mapper le nom de la colonne avec le nom du champ générique
 > - Des ajustement sont bien sûr possible après concertation
 
