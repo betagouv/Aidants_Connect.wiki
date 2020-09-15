@@ -45,22 +45,24 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 
 |Nom actuel du champ|Type de valeur|Exemple de valeur|
 |-|-|-|
-|`address_raw` (pour l'adresse brute fournie dans le CSV)<br/>|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|
-|Exemple de valeur|`Médiathèque d'Oullins`|
+|- `address_raw` (champ pour l'adresse brute fournie dans le CSV)<br>- `address_housenumber`, `address_street`, `address_postcode`, `address_citycode`, `address_city`, `address_departement_code`, `address_departement_name`, `address_region_name`, `latitude`, `longitude` (champs renvoyés par [l'API Adresse](https://adresse.data.gouv.fr/)|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `25 rue Paul Persil 47120 DURAS`<br>- `2`, `Av. de la résistance`, `47550`, `Boé`|
 
 # Questions / réponses
 
 ## chaine de caractère avec mapping ?
 
-Le champ doit rentrer dans une liste prédéfinie. Il est possible de ne pas avoir exactement le même nom, pour cela un fichier de mapping sera disponible pour rattacher le nom à une des valeur de la liste.
+Le champ doit rentrer dans une liste prédéfinie.
+
+Il est possible de ne pas avoir exactement le même nom, pour cela un fichier de mapping sera disponible pour rattacher le nom à une des valeur de la liste.
 
 Exemples : 
-- type de lieu : `Espace de coworking` dans le csv --> `Tiers-lieu & coworking, FabLab` dans la carto nationale
+- type de lieu : `Espace de coworking` dans le csv --> mapping --> `Tiers-lieu & coworking, FabLab` dans la carto nationale
 
 ## chaine de caractère dans une ou plusieurs colonnes ?
 
 Exemples : 
-- adresse du lieu : 
+- adresse du lieu dans une colonne : `adresse du lieu` dans le csv
+- adresse du lieu dans plusieurs colonnes : `Adresse postale`, `Code postal` et `Ville` dans le csv
 
 ## chaine de caractère avec post-processing ?
 
