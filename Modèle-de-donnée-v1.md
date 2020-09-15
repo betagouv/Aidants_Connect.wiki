@@ -45,13 +45,13 @@ présenter une première version du modèle de donnée générique : les champs 
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|`type`|chaine de caractère, avec mapping|- `epn`|- Centre social<br>- Organisme de sécurité sociale (CAF, CPAM, CARSAT, MSA...)<br>- Tiers-lieu & coworking, FabLab<br>- Association<br>- Maison de quartier<br>- Point Information Médiation Multi Services (PIMMS)<br>- Maison de Service au Public (MSAP)<br>- Bibliothèque - Médiathèque<br>- Organisme de formations<br>- Pôle Emploi<br>- Commune (Ville, CCAS, Centre Culturel...)<br>- Intercommunalité (EPCI)<br>- Administration - Collectivité territoriale<br>- Département (UTPAS, MDS, MDSI, UTAS...)<br>- Préfecture, Sous-Préfecture<br>- Autre, Inconnu|
+|`type`|chaine de caractère, avec mapping|- `epn`|**UNE SEULE valeur possible**<br>- Centre social<br>- Organisme de sécurité sociale (CAF, CPAM, CARSAT, MSA...)<br>- Tiers-lieu & coworking, FabLab<br>- Association<br>- Maison de quartier<br>- Point Information Médiation Multi Services (PIMMS)<br>- Maison de Service au Public (MSAP)<br>- Bibliothèque - Médiathèque<br>- Organisme de formations<br>- Pôle Emploi<br>- Commune (Ville, CCAS, Centre Culturel...)<br>- Intercommunalité (EPCI)<br>- Administration - Collectivité territoriale<br>- Département (UTPAS, MDS, MDSI, UTAS...)<br>- Préfecture, Sous-Préfecture<br>- Autre, Inconnu|
 
 ## adresse du lieu
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|- `address_raw` (champ pour l'adresse brute fournie dans le CSV)|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `25 rue Paul Persil 47120 DURAS` (1 colonne)<br>- `2`, `Av. de la résistance`, `47550`, `Boé` (plusieurs colonnes)|
+|- `address_raw` (champ pour l'adresse brut fournie dans le CSV)|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `25 rue Paul Persil 47120 DURAS` (1 colonne)<br>- `2`, `Av. de la résistance`, `47550`, `Boé` (plusieurs colonnes)|
 
 ⚙️ champs post-processing (obtenus grâce à [l'API Adresse](https://adresse.data.gouv.fr/)) : `address_housenumber`, `address_street`, `address_postcode`, `address_citycode`, `address_city`, `address_departement_code`, `address_departement_name`, `address_region_name`, `latitude`, `longitude`
 
@@ -59,7 +59,7 @@ présenter une première version du modèle de donnée générique : les champs 
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|- `contact_phone_raw` (champ pour l'adresse brute fournie dans le CSV)|chaine de caractère avec post-processing|- `01 23 45 67 89`<br>- `01.23.45.67.89`<br>- `01-23-45-67-89`|
+|- `contact_phone_raw` (champ pour le téléphone brut fournie dans le CSV)|chaine de caractère avec post-processing|- `01 23 45 67 89`<br>- `01.23.45.67.89`<br>- `01-23-45-67-89`|
 
 ⚙️ champ post-processing : `contact_phone`
 
@@ -81,7 +81,7 @@ présenter une première version du modèle de donnée générique : les champs 
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|- `opening_hours_raw` (champ pour les horaires brutes fournie dans le CSV)|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `Du lundi au vendredi de 8h30 à 12h et de 14h à 17h30` (1 colonne)<br>- `9h - 18h`, `14h00 à 18h30`, `9h - 18h`, `fermé` (plusieurs colonnes, Lundi, Mardi, ...)|
+|- `opening_hours_raw` (champ pour les horaires bruts fournie dans le CSV)|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `Du lundi au vendredi de 8h30 à 12h et de 14h à 17h30` (1 colonne)<br>- `9h - 18h`, `14h00 à 18h30`, `9h - 18h`, `fermé` (plusieurs colonnes, Lundi, Mardi, ...)|
 
 ⚙️ champ post-processing : `opening_hours_osm_format` (format de l'horaire au format OpenStreetMap, qui permet de générer facilement les horaires de la semaine, savoir si le lieu est ouvert maintenant, etc...). Exemples : `Mo-Fr 09:00-19:00`, `Mo-Th 08:00-18:00; Fr 10:00-18:00; Sa 08:30-12:30`
 
@@ -107,7 +107,11 @@ TODO
 
 ## public cible
 
-TODO
+|Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
+|-|-|-|-|
+|- `target_audience_raw` (champ pour le public cible brut fournie dans le CSV)|chaine de caractère avec post-processing|- ``|**PLUSIEURS valeurs possibles**<br>- Tout public<br>- Allocataires<br>- Demandeurs d'emploi<br>- Étrangers<br>- Familles<br>- -25 ans, Jeunes<br>- Personnes en situation de handicap<br>- Séniors|
+
+⚙️ champ post-processing : `target_audience`
 
 ## conditions d'accès
 
