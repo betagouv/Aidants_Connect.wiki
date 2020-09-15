@@ -4,7 +4,7 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 
 ## Champs clés
 
-- nom du lieu
+- [nom du lieu](#nom-du-lieu)
 - type du lieu
 - adresse complète (en 1 ou plusieurs champs)
 - itinérant ? si oui avec un champs libre pour indiquer les détails
@@ -26,6 +26,10 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 - tarif
 
 ## Détails des champs clés
+
+### nom du lieu
+
+Exemple de nom de colonne: `name` ou `nom`
 
 ## Questions en suspens
 
