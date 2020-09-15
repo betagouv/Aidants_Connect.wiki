@@ -24,7 +24,8 @@ présenter une première version du modèle de donnée générique : les champs 
 
 - [description du lieu](#description-du-lieu)
 - [public cible (jeunes, demandeurs d'emplois, ...)](#public-cible)
-- [conditions d'accès (libre, adhérents, sur rendez-vous, ...)](#conditions-daccès)
+- [modalités d'accès (libre, adhérents, sur rendez-vous, ...)](#modalités-daccès)
+- [modalités d'accompagnement (individuel, collectif, ...)](#modalités-daccompagnement)
 - [tarifs](#tarifs)
 - [accessibilité (personnes à mobilité réduite, ...)](#accessibilité)
 - [siret](#siret)
@@ -109,18 +110,39 @@ TODO
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|- `target_audience_raw` (champ pour le public cible brut fournie dans le CSV)|chaine de caractère avec post-processing|- ``|**PLUSIEURS valeurs possibles**<br>- Tout public<br>- Allocataires<br>- Demandeurs d'emploi<br>- Étrangers<br>- Familles<br>- -25 ans, Jeunes<br>- Personnes en situation de handicap<br>- Séniors|
+|- `target_audience_raw` (champ pour le public cible brut fournie dans le CSV)|chaine de caractère, multi-valeur, avec mapping|- `Droits des étrangers` <br>- `Personnes en situation de handicap, Personnes en recherche d'emploi`|**PLUSIEURS valeurs possibles**<br>- Tout public<br>- Allocataires<br>- Demandeurs d'emploi<br>- Étrangers<br>- Familles<br>- -25 ans, Jeunes<br>- Personnes en situation de handicap<br>- Séniors|
 
-⚙️ champ post-processing : `target_audience`
+⚙️ champ après mapping: `target_audience`
 
-## conditions d'accès
+ℹ️ Information au niveau du lieu. Le champs pour être différent à la maille service.
 
-TODO
+## modalités d'accès
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
+|-|-|-|-|
+|- `support_access_raw` (champ pour le(s) modalité(s) d'accès brut fournie dans le CSV)|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- Accès libre<br>- Sur inscription ou rendez-vous<br>- Public cible uniquement<br>- Adhérents uniquement|
+
+⚙️ champ après mapping: `support_access`
+
+ℹ️ Information au niveau du lieu. Le champs pour être différent à la maille service.
+
+## modalités d'accompagnement
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
+|-|-|-|-|
+|- `support_mode_raw` (champ pour le(s) modalité(s) d'accompagnement brut fournie dans le CSV)|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- Individuel, Personnalisé<br>- Collectif|
+
+⚙️ champ après mapping: `support_mode`
+
+ℹ️ Information au niveau du lieu. Le champs pour être différent à la maille service.
 
 ## tarifs
 
+> Si le lieu n'est pas 100% gratuit, l'indiquer dans le csv dans une colonne spécifique, avec les détails (texte libre).
+
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
+|`is_free`|vrai ou faux|faux si la colonne n'est pas vide|
 |`price_details`|chaine de caractère libre|- `Gratuit pour les adhérents`|
 
 ## accessibilité
@@ -135,12 +157,12 @@ TODO
 
 ## itinérant
 
-Si le lieu est itinérant, l'indiquer dans le csv dans une colonne spécifique, avec les détails (texte libre).
+> Si le lieu est itinérant, l'indiquer dans le csv dans une colonne spécifique, avec les détails (texte libre).
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`is_itinerant`|vrai ou faux|- ``|
-|`itinerant_details` (si `itinerant_details` est Vrai)|chaine de caractère|- ``|
+|`is_itinerant`|vrai ou faux|vrai si la colonne n'est pas vide|
+|`itinerant_details` (si `itinerant_details` est vrai)|chaine de caractère|- ``|
 
 ## contact : page facebook
 
@@ -154,6 +176,10 @@ Si le lieu est itinérant, l'indiquer dans le csv dans une colonne spécifique, 
 
 
 # Questions / réponses
+
+## chaine de caractère multi-valeur ?
+
+Le champ peut contenir plusieurs valeur, séparés par une virgule `,`
 
 ## chaine de caractère avec mapping ?
 
