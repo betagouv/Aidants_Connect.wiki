@@ -4,6 +4,21 @@ Présenter une première version du modèle de donnée générique : les champs 
 > - Le nom des colonnes des fichier csv est flexible, il suffira ensuite de mapper le nom de la colonne avec le nom du champ générique
 > - Des ajustement sont bien sûr possible après concertation
 
+**Table des matières**
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Liste des champs clés](#liste-des-champs-cl%C3%A9s)
+- [Liste des champs secondaires](#liste-des-champs-secondaires)
+- [Détails des champs clés](#d%C3%A9tails-des-champs-cl%C3%A9s)
+- [Détails des champs secondaires](#d%C3%A9tails-des-champs-secondaires)
+- [Questions / réponses](#questions--r%C3%A9ponses)
+- [Exemple complet](#exemple-complet)
+- [Aller plus loin](#aller-plus-loin)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Liste des champs clés
 
 > A fournir dans les fichiers csv
@@ -247,7 +262,7 @@ Le champ va être ensuite processé par l'application, en utilisant un script ou
 Exemples : 
 - adresse du lieu : 
 
-# Comment se passe l'import ?
+## Comment se passe l'import ?
 
 1. CSV du fournisseur de donnée
 2. Fichier de configuration pour mapper les colonnes du CSV avec les noms des champs définis dans la carto nationale
