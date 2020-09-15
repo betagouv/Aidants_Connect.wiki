@@ -14,7 +14,7 @@ présenter une première version du modèle de donnée générique : les champs 
 - [contact : téléphone](#contact--telephone)
 - [contact : email](#contact--email)
 - [contact : site web](#contact--site-web)
-- [horaires d'ouverture (accès public)](#horaires-d-ouverture)
+- [horaires d'ouverture (accès public)](#horaires-douverture)
 - [services proposés](#services-proposés)
 - [labels: France Service, Aidants Connect, APTIC, ...](#labels)
 
@@ -23,14 +23,13 @@ présenter une première version du modèle de donnée générique : les champs 
 > A fournir optionnellement dans les fichiers csv
 
 - [description du lieu](#description-du-lieu)
+- [public cible (jeunes, demandeurs d'emplois, ...)](#public-cible)
+- [conditions d'accès (libre, adhérents, sur rendez-vous, ...)](#conditions-d'accès)
+- [tarifs](#tarifs)
+- [accessibilité (personnes à mobilité réduite, ...)](#accessibilité)
 - [siret](#siret)
-- itinérant ? si oui avec un champs libre pour indiquer les détails
+- [itinérant](#itinérant)
 - [contact : page facebook](#contact--page-facebook)
-- équipement à disposition
-- [public cible]()
-- conditions d'accès (libre, adhérents, sur rendez-vous)
-- tarif
-
 
 
 
@@ -90,7 +89,12 @@ présenter une première version du modèle de donnée générique : les champs 
 
 ## services proposés
 
+TODO
+équipements à disposition
+
 ## labels
+
+TODO
 
 
 # Détails des champs secondaires
@@ -101,11 +105,38 @@ présenter une première version du modèle de donnée générique : les champs 
 |-|-|-|
 |`description`|chaine de caractère libre|- `Une courte ou longue description du lieu`|
 
+## public cible
+
+TODO
+
+## conditions d'accès
+
+TODO
+
+## tarifs
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|`price_details`|chaine de caractère libre|- `Gratuit pour les adhérents`|
+
+## accessibilité
+
+TODO
+
 ## siret
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
 |`siret`|chaine de caractère libre|- ``|
+
+## itinérant
+
+Si le lieu est itinérant, l'indiquer dans le csv dans une colonne spécifique, avec les détails (texte libre).
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|`is_itinerant`|vrai ou faux|- ``|
+|`itinerant_details` (si `itinerant_details` est Vrai)|chaine de caractère|- ``|
 
 ## contact : page facebook
 
