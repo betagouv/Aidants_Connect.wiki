@@ -8,11 +8,10 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 
 - [nom du lieu](#nom-du-lieu)
 - [type de lieu](#type-de-lieu)
-- adresse complète (en 1 ou plusieurs champs)
-- itinérant ? si oui avec un champs libre pour indiquer les détails
-- numéro de téléphone
-- email
-- site web
+- [adresse complète du lieu](#adresse-du-lieu)
+- [contact : téléphone](#contact--telephone)
+- [contact : email](#contact--email)
+- [contact : site web](#contact--site-web)
 - horaires d'ouverture (accès public)
 - services proposés
 - labels: France Service, Aidants Connect, APTIC, ...
@@ -21,7 +20,8 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 
 - description du lieu
 - siret
-- page facebook du lieu
+- itinérant ? si oui avec un champs libre pour indiquer les détails
+- [contact : page facebook](#contact--page-facebook)
 - équipement à disposition
 - public cible
 - conditions d'accès (libre, adhérents, sur rendez-vous)
@@ -45,7 +45,35 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 
 |Nom actuel du champ|Type de valeur|Exemple de valeur|
 |-|-|-|
-|- `address_raw` (champ pour l'adresse brute fournie dans le CSV)<br>- `address_housenumber`, `address_street`, `address_postcode`, `address_citycode`, `address_city`, `address_departement_code`, `address_departement_name`, `address_region_name`, `latitude`, `longitude` (champs renvoyés par [l'API Adresse](https://adresse.data.gouv.fr/)|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `25 rue Paul Persil 47120 DURAS`<br>- `2`, `Av. de la résistance`, `47550`, `Boé`|
+|- `address_raw` (champ pour l'adresse brute fournie dans le CSV)<br>- `address_housenumber`, `address_street`, `address_postcode`, `address_citycode`, `address_city`, `address_departement_code`, `address_departement_name`, `address_region_name`, `latitude`, `longitude` (champs renvoyés par [l'API Adresse](https://adresse.data.gouv.fr/))|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `25 rue Paul Persil 47120 DURAS`<br>- `2`, `Av. de la résistance`, `47550`, `Boé`|
+
+## contact : téléphone
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|- `contact_phone_raw` (champ pour l'adresse brute fournie dans le CSV)<br>-|chaine de caractère avec post-processing|- ``|
+
+## contact : email
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|`contact_email`|chaine de caractère au format email|- ``|
+
+## contact : site web
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|`contact_website_url`|chaine de caractère au format url|- ``|
+
+# Détails des champs secondaires
+
+## contact : page facebook
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|`contact_facebook_url`|chaine de caractère au format url|- ``|
+
+> Il y a aussi `contact_twitter_url` et `contact_youtube_url`. Vous avez un autre lien à rajouter ? dites-le nous !
 
 # Questions / réponses
 
