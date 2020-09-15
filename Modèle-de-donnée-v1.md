@@ -1,10 +1,12 @@
-> But de ce document : présenter une première version des champs clés et de leur format.
+# But de ce document
+
+présenter une première version du modèle de donnée générique : les champs clés ainsi que leur format.
+> - Le nom des colonnes des fichier csv est flexible, il suffira ensuite de mapper le nom de la colonne avec le nom du champ générique
 > - Des ajustement sont bien sûr possible après concertation
-> - Le nom des colonnes est flexible
 
-Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Connect_Carto/wiki/Mod%C3%A8le-de-donn%C3%A9e-(code))
+# Liste des champs clés
 
-# Champs clés
+> A fournir dans les fichiers csv
 
 - [nom du lieu](#nom-du-lieu)
 - [type de lieu](#type-de-lieu)
@@ -12,20 +14,25 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 - [contact : téléphone](#contact--telephone)
 - [contact : email](#contact--email)
 - [contact : site web](#contact--site-web)
-- horaires d'ouverture (accès public)
-- services proposés
-- labels: France Service, Aidants Connect, APTIC, ...
+- [horaires d'ouverture (accès public)](#horaires-d-ouverture)
+- [services proposés](#services-proposés)
+- [labels: France Service, Aidants Connect, APTIC, ...](#labels)
 
-# Champs moins prioritaires
+# Liste des champs secondaires
 
-- description du lieu
-- siret
+> A fournir optionnellement dans les fichiers csv
+
+- [description du lieu](#description-du-lieu)
+- [siret](#siret)
 - itinérant ? si oui avec un champs libre pour indiquer les détails
 - [contact : page facebook](#contact--page-facebook)
 - équipement à disposition
-- public cible
+- [public cible]()
 - conditions d'accès (libre, adhérents, sur rendez-vous)
 - tarif
+
+
+
 
 # Détails des champs clés
 
@@ -43,15 +50,21 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 
 ## adresse du lieu
 
-|Nom actuel du champ|Type de valeur|Exemple de valeur|
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|- `address_raw` (champ pour l'adresse brute fournie dans le CSV)<br>- `address_housenumber`, `address_street`, `address_postcode`, `address_citycode`, `address_city`, `address_departement_code`, `address_departement_name`, `address_region_name`, `latitude`, `longitude` (champs renvoyés par [l'API Adresse](https://adresse.data.gouv.fr/))|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `25 rue Paul Persil 47120 DURAS`<br>- `2`, `Av. de la résistance`, `47550`, `Boé`|
+|- `address_raw` (champ pour l'adresse brute fournie dans le CSV)|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `25 rue Paul Persil 47120 DURAS` (1 colonne)<br>- `2`, `Av. de la résistance`, `47550`, `Boé` (plusieurs colonnes)|
+
+⚙️ champs post-processing (obtenus grâce à [l'API Adresse](https://adresse.data.gouv.fr/)) : `address_housenumber`, `address_street`, `address_postcode`, `address_citycode`, `address_city`, `address_departement_code`, `address_departement_name`, `address_region_name`, `latitude`, `longitude`
 
 ## contact : téléphone
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|- `contact_phone_raw` (champ pour l'adresse brute fournie dans le CSV)<br>-|chaine de caractère avec post-processing|- ``|
+|- `contact_phone_raw` (champ pour l'adresse brute fournie dans le CSV)|chaine de caractère avec post-processing|- `01 23 45 67 89`<br>- `01.23.45.67.89`<br>- `01-23-45-67-89`|
+
+⚙️ champ post-processing : `contact_phone`
+
+ℹ️ Il y a aussi un champ `contact_phone_details` pour indiquer des détails en texte libre sur le téléphone (horaires, prix, ...). Exemple : `(0,06 €/mn + prix appel)  Un conseiller vous répond du lundi au vendredi de 9h à 16h00`
 
 ## contact : email
 
@@ -65,7 +78,34 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 |-|-|-|
 |`contact_website_url`|chaine de caractère au format url|- `https://www.mairie-begles.fr/accueil-jeunesse/`|
 
+## horaires d'ouverture
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|- `opening_hours_raw` (champ pour les horaires brutes fournie dans le CSV)|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `Du lundi au vendredi de 8h30 à 12h et de 14h à 17h30` (1 colonne)<br>- `9h - 18h`, `14h00 à 18h30`, `9h - 18h`, `fermé` (plusieurs colonnes, Lundi, Mardi, ...)|
+
+⚙️ champ post-processing : `opening_hours_osm_format` (format de l'horaire au format OpenStreetMap, qui permet de générer facilement les horaires de la semaine, savoir si le lieu est ouvert maintenant, etc...). Exemples : `Mo-Fr 09:00-19:00`, `Mo-Th 08:00-18:00; Fr 10:00-18:00; Sa 08:30-12:30`
+
+ℹ️ Il y a aussi un champ `opening_hours_details` pour indiquer des détails en texte libre sur les horaires. Exemple : `sur rendez-vous le Mardi`
+
+## services proposés
+
+## labels
+
+
 # Détails des champs secondaires
+
+## description du lieu
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|`description`|chaine de caractère libre|- `Une courte ou longue description du lieu`|
+
+## siret
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|`siret`|chaine de caractère libre|- ``|
 
 ## contact : page facebook
 
@@ -73,7 +113,10 @@ Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Conne
 |-|-|-|
 |`contact_facebook_url`|chaine de caractère au format url|- `https://www.facebook.com/lacali.jeunesse`|
 
-> Il y a aussi `contact_twitter_url` et `contact_youtube_url`. Vous avez un autre lien à rajouter ? dites-le nous !
+ℹ️ Il y a aussi `contact_twitter_url` et `contact_youtube_url`. Vous avez un autre lien à rajouter ? dites-le nous !
+
+
+
 
 # Questions / réponses
 
@@ -99,12 +142,30 @@ Le champ va être ensuite processé par l'application, en utilisant un script ou
 Exemples : 
 - adresse du lieu : 
 
-## Questions en suspens
-
-Si un lieu offre plusieurs services, comment avoir des public cibles/conditions d'accès/tarifs spécifiques au service ?
-
 # Comment se passe l'import ?
 
 1. CSV du fournisseur de donnée
 2. Fichier de configuration pour mapper les colonnes du CSV avec les noms des champs définis dans la carto nationale
-3. Import 
+3. Import
+
+## Questions en suspens
+
+Si un lieu offre plusieurs services, comment avoir des public cibles/conditions d'accès/tarifs spécifiques au service ?
+
+# Exemple complet
+
+Fichier csv
+
+|||||
+|-|-|-|-|
+|||||
+
+Fichier de "mapping"
+
+|champ du csv|champ du modèle de donnée générique|
+|-|-|
+|||
+
+# Aller plus loin
+
+Voir [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Connect_Carto/wiki/Mod%C3%A8le-de-donn%C3%A9e-(code))
