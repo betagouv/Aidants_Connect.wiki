@@ -1,5 +1,9 @@
 # Modèle de donnée v1
 
+> But de ce document : présenter une première version des champs clés et de leur format.
+> - Des ajustement sont bien sûr possible après concertation
+> - Le nom des colonnes est flexible
+
 Voir aussi [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Connect_Carto/wiki/Mod%C3%A8le-de-donn%C3%A9e-(code))
 
 ## Champs clés
@@ -34,3 +38,9 @@ Exemple de nom de colonne: `name` ou `nom`
 ## Questions en suspens
 
 Si un lieu offre plusieurs services, comment avoir des public cibles/conditions d'accès/tarifs spécifiques au service ?
+
+## Comment se passe l'import ?
+
+1. CSV du fournisseur de donnée
+2. Fichier de configuration pour mapper les colonnes du CSV avec les noms des champs définis dans la carto nationale
+3. Import 
