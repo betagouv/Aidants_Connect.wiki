@@ -206,7 +206,7 @@ APTIC
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|`status`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Centre social<br>- Public<br>- Privé à but lucratif (entreprises, auto-entrepreneurs, SCOP, SCIC...)<br>- Privé à but non lucratif (association, ONG...)<br>- Public / Privé<br>- Autre, Inconnu|
+|`status`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Centre social<br>- Public<br>- Privé<br>- Public / Privé<br>- Autre, Inconnu|
 
 ## nature juridique
 
