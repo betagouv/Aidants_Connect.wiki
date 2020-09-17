@@ -298,4 +298,4 @@ Si un lieu offre plusieurs services, comment avoir des public cibles/conditions 
 
 # Aller plus loin
 
-Voir [Modèle de donnée (code)](https://github.com/betagouv/Aidants_Connect_Carto/wiki/Mod%C3%A8le-de-donn%C3%A9e-(code))
+Voir [aidants_connect_carto/apps/core/documentation/README.md](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/aidants_connect_carto/apps/core/documentation/README.md)
