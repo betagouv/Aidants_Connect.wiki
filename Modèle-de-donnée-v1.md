@@ -30,6 +30,7 @@ Présenter une première version du modèle de donnée générique : les champs 
 - [contact : email](#contact--email)
 - [contact : site web](#contact--site-web)
 - [horaires d'ouverture (accès public)](#horaires-douverture)
+- [tarifs (gratuit ?)](#tarifs)
 - [services proposés](#services-proposés)
 - [labels: France Service, Aidants Connect, APTIC, ...](#labels)
 
@@ -41,7 +42,6 @@ Présenter une première version du modèle de donnée générique : les champs 
 - [public cible (jeunes, demandeurs d'emplois, ...)](#public-cible)
 - [modalités d'accès (libre, adhérents, sur rendez-vous, ...)](#modalités-daccès)
 - [modalités d'accompagnement (individuel, collectif, ...)](#modalités-daccompagnement)
-- [tarifs](#tarifs)
 - [accessibilité (personnes à mobilité réduite, ...)](#accessibilité)
 - [siret](#siret)
 - [statut (public, privé, ...)](#statut)
@@ -103,6 +103,15 @@ Présenter une première version du modèle de donnée générique : les champs 
 ⚙️ champ post-processing : `opening_hours_osm_format` (format de l'horaire au format OpenStreetMap, qui permet de générer facilement les horaires de la semaine, savoir si le lieu est ouvert maintenant, etc...). Exemples : `Mo-Fr 09:00-19:00`, `Mo-Th 08:00-18:00; Fr 10:00-18:00; Sa 08:30-12:30`
 
 ℹ️ Il y a aussi un champ `opening_hours_details` pour indiquer des détails en texte libre sur les horaires. Exemple : `sur rendez-vous le Mardi`
+
+## tarifs
+
+> Si le lieu n'est pas 100% gratuit, l'indiquer dans le csv dans une colonne spécifique, avec les détails (texte libre).
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|`is_free`|vrai ou faux|généré automatiquement<br>- `vrai` si la colonne n'existe pas, est vide ou est égale à 'Gratuit'<br>- `faux` si la colonne n'est pas vide|
+|`price_details`|chaine de caractère libre|- `Gratuit pour les adhérents`|
 
 ## services proposés
 
@@ -179,15 +188,6 @@ APTIC
 
 ℹ️ Information au niveau du lieu. Le champs peut être différent à la maille service.
 
-## tarifs
-
-> Si le lieu n'est pas 100% gratuit, l'indiquer dans le csv dans une colonne spécifique, avec les détails (texte libre).
-
-|Nom actuel du champ|Type de valeur|Exemples de valeur|
-|-|-|-|
-|`is_free`|vrai ou faux|généré automatiquement, `faux` si la colonne n'est pas vide|
-|`price_details`|chaine de caractère libre|- `Gratuit pour les adhérents`|
-
 ## accessibilité
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
@@ -220,7 +220,7 @@ APTIC
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`is_itinerant`|vrai ou faux|généré automatiquement, `vrai` si la colonne n'est pas vide|
+|`is_itinerant`|vrai ou faux|généré automatiquement<br>- `vrai` si la colonne n'est pas vide<br>- `faux` si la colonne n'existe pas ou est vide|
 |`itinerant_details` (si `itinerant_details` est vrai)|chaine de caractère|- ``|
 
 ## contact : page facebook
