@@ -32,7 +32,7 @@ Présenter une première version du modèle de donnée générique : les champs 
 - [horaires d'ouverture (accès public)](#horaires-douverture)
 - [tarifs (gratuit ?)](#tarifs)
 - [services proposés](#services-proposés)
-- [labels: France Service, Aidants Connect, APTIC, ...](#labels)
+- [labels: France Services, Aidants Connect, APTIC, ...](#labels)
 
 # Liste des champs secondaires
 
@@ -143,12 +143,13 @@ Tablette
 
 📝 à définir
 
-```
-France Service
-Aidants Connect
-APTIC
-...
-```
+|Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
+|-|-|-|-|
+|- `labels_raw` (champ pour les labels brut fournie dans le CSV)|chaine de caractère, multi-valeur, avec mapping|- `APTIC, Aidants Connect, Label départemental`|**PLUSIEURS valeurs possibles**<br>- France Services<br>- Aidants Connect<br>- APTIC<br>- Fabriques de Territoire<br>- (autres ? 📝 à définir)|
+
+⚙️ champ après mapping: `labels`
+
+ℹ️ Certaines valeurs, comme `Tiers-lieux` ou `EPN`, sont à mettre dans la colonne `type` 
 
 # Détails des champs secondaires
 
