@@ -2,7 +2,8 @@
 
 Présenter une première version du modèle de donnée générique : les champs clés ainsi que leur format.
 > - Le nom des colonnes des fichier csv est flexible, il suffira ensuite de mapper le nom de la colonne avec le nom du champ générique
-> - Des ajustement sont bien sûr possible après concertation
+> - le nom des colonnes passera surement en français pour plus de lisibilité
+> - Des ajustement sont bien sûr possible après concertation lors des ateliers
 
 **Table des matières**
 
@@ -48,6 +49,8 @@ Présenter une première version du modèle de donnée générique : les champs 
 - [nature juridique](#nature-juridique)
 - [itinérant ?](#itinérant)
 - [contact : page facebook](#contact--page-facebook)
+- [nom de la structure porteuse](#nom-de-la-structure-porteuse)
+- [date de dernière mise à jour du lieu](#date-de-dernière-mise-à-jour-du-lieu)
 
 
 # Détails des champs clés
@@ -232,7 +235,17 @@ Tablette
 
 ℹ️ Il y a aussi `contact_twitter_url` et `contact_youtube_url`. Vous avez un autre lien à rajouter ? dites-le nous !
 
+## nom de la structure porteuse
 
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|`supporting_structure_name`|chaine de caractère|- ``|
+
+## date de dernière mise à jour du lieu
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|
+|`last_updated`|date|- `2020-08-30`|
 
 
 # Questions / réponses
