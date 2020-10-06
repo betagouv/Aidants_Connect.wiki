@@ -116,6 +116,8 @@ Présenter une première version du modèle de donnée générique : les champs 
 |`is_free`|vrai ou faux|généré automatiquement<br>Option 1 : <br>- `vrai` si la colonne n'existe pas, est vide ou est égale à 'Gratuit'<br>- `faux` si la colonne n'est pas vide<br>Option 2 : <br>- `vrai si la colonne est égale à Gratuit`<br>- `faux` sinon|
 |`price_details`|chaine de caractère libre|- `Gratuit pour les adhérents`|
 
+autre idée : colonne avec plusieurs valeurs possibles : Gratuit, Adhérent, Payant, ... (voir Hinaura)
+
 ## services proposés
 
 📝 à définir
