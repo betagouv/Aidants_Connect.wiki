@@ -59,13 +59,13 @@ Présenter une première version du modèle de donnée générique : les champs 
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`name`|chaine de caractère libre|- `Médiathèque d'Oullins`|
+|`nom`|chaine de caractère libre|- `Médiathèque d'Oullins`|
 
 ## type de lieu
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|`type`|chaine de caractère, avec mapping|- `EPN`<br>- `msap`<br>- `Médiathèque`|**UNE SEULE valeur possible**<br>- Centre social<br>- Organisme de sécurité sociale (CAF, CPAM, CARSAT, MSA...)<br>- Tiers-lieu & coworking, FabLab<br>- Association<br>- Maison de quartier<br>- Point Information Médiation Multi Services (PIMMS)<br>- Maison de Service au Public (MSAP)<br>- Bibliothèque - Médiathèque<br>- Organisme de formations<br>- Pôle Emploi<br>- Commune (Ville, CCAS, Centre Culturel...)<br>- Intercommunalité (EPCI)<br>- Administration - Collectivité territoriale<br>- Département (UTPAS, MDS, MDSI, UTAS...)<br>- Préfecture, Sous-Préfecture<br>- Autre, Inconnu|
+|`type_lieu`|chaine de caractère, avec mapping|- `EPN`<br>- `msap`<br>- `Médiathèque`|**UNE SEULE valeur possible**<br>- Centre social<br>- Organisme de sécurité sociale (CAF, CPAM, CARSAT, MSA...)<br>- Tiers-lieu & coworking, FabLab<br>- Association<br>- Maison de quartier<br>- Point Information Médiation Multi Services (PIMMS)<br>- Maison de Service au Public (MSAP)<br>- Bibliothèque - Médiathèque<br>- Organisme de formations<br>- Pôle Emploi<br>- Commune (Ville, CCAS, Centre Culturel...)<br>- Intercommunalité (EPCI)<br>- Administration - Collectivité territoriale<br>- Département (UTPAS, MDS, MDSI, UTAS...)<br>- Préfecture, Sous-Préfecture<br>- Autre, Inconnu|
 
 ## adresse du lieu
 
@@ -79,11 +79,18 @@ Présenter une première version du modèle de donnée générique : les champs 
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|- `contact_phone_raw` (champ pour le téléphone brut fournie dans le CSV)|chaine de caractère avec post-processing|- `01 23 45 67 89`<br>- `01.23.45.67.89`<br>- `01-23-45-67-89`|
+|- `contact_telephone`|chaine de caractère avec post-processing|`0123456789`|
 
-⚙️ champ post-processing : `contact_phone`
+⚙️ champ pre-processing. Exemple : 
+- `01 23 45 67 89`
+- `01.23.45.67.89`
+- `01-23-45-67-89`
+- `0123456789`
 
-ℹ️ Il y a aussi un champ `contact_phone_details` pour indiquer des détails en texte libre sur le téléphone (horaires, prix, ...). Exemple : `(0,06 €/mn + prix appel)  Un conseiller vous répond du lundi au vendredi de 9h à 16h00`
+⚙️ champ post-processing : `contact_phone`. chaine de caractères sans espaces. Exemple : 
+- `0123456789`
+
+ℹ️ Il y a aussi un champ `contact_telephone_details` pour indiquer des détails en texte libre sur le téléphone (horaires, prix, ...). Exemple : `(0,06 €/mn + prix appel)  Un conseiller vous répond du lundi au vendredi de 9h à 16h00`
 
 ## contact : email
 
@@ -95,28 +102,43 @@ Présenter une première version du modèle de donnée générique : les champs 
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`contact_website_url`|chaine de caractère au format url|- `https://www.mairie-begles.fr/accueil-jeunesse/`|
+|`contact_web`|chaine de caractère au format url|- `https://www.mairie-begles.fr/accueil-jeunesse/`|
 
 ## horaires d'ouverture
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|- `opening_hours_raw` (champ pour les horaires bruts fournie dans le CSV)|chaine de caractère, dans une ou plusieurs colonnes, avec post-processing|- `Du lundi au vendredi de 8h30 à 12h et de 14h à 17h30` (1 colonne)<br>- `9h - 18h`, `14h00 à 18h30`, `9h - 18h`, `fermé` (plusieurs colonnes : Lundi, Mardi, ...)|
+|- `horaires_ouverture`|chaine de caractère, peut être fourni dans une ou plusieurs colonnes, avec post-processing pour le transformer au format OpenStreetMap||
 
-⚙️ champ post-processing : `opening_hours_osm_format` (format de l'horaire au format OpenStreetMap, qui permet de générer facilement les horaires de la semaine, savoir si le lieu est ouvert maintenant, etc...). Exemples : `Mo-Fr 09:00-19:00`, `Mo-Th 08:00-18:00; Fr 10:00-18:00; Sa 08:30-12:30`
+⚙️ champ pre-processing : une ou plusieurs colonnes. Exemples : 
+- `Du lundi au vendredi de 8h30 à 12h et de 14h à 17h30` (une colonne)
+- `9h - 18h`, `14h00 à 18h30`, `9h - 18h`, `fermé` (plusieurs colonnes : Lundi, Mardi, ...)
+- `Mo-Fr 09:00-19:00` (une colonne, directement au bon format)
+
+⚙️ champ post-processing : `horaires_ouverture` (format de l'horaire au format OpenStreetMap, qui permet de générer facilement les horaires de la semaine, savoir si le lieu est ouvert maintenant, etc...). Exemples : 
+- `Mo-Fr 09:00-19:00`
+- `Mo-Th 08:00-18:00; Fr 10:00-18:00; Sa 08:30-12:30`
 
 ℹ️ Il y a aussi un champ `opening_hours_details` pour indiquer des détails en texte libre sur les horaires. Exemple : `sur rendez-vous le Mardi`
 
 ## tarifs
 
+### Option 1
+
 > Si le lieu n'est pas 100% gratuit, l'indiquer dans le csv dans une colonne spécifique, avec les détails (texte libre).
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`is_free`|vrai ou faux|généré automatiquement<br>Option 1 : <br>- `vrai` si la colonne n'existe pas, est vide ou est égale à 'Gratuit'<br>- `faux` si la colonne n'est pas vide<br>Option 2 : <br>- `vrai si la colonne est égale à Gratuit`<br>- `faux` sinon|
-|`price_details`|chaine de caractère libre|- `Gratuit pour les adhérents`|
+|`gratuit`|vrai ou faux|généré automatiquement<br>Option 1 : <br>- `vrai` si la colonne n'existe pas, est vide ou est égale à 'Gratuit'<br>- `faux` si la colonne n'est pas vide<br>Option 2 : <br>- `vrai si la colonne est égale à Gratuit`<br>- `faux` sinon|
+|`tarifs_details` (si `gratuit` est faux)|chaine de caractère libre|- `Gratuit pour les adhérents`|
 
-autre idée : colonne avec plusieurs valeurs possibles : Gratuit, Adhérent, Payant, ... (voir Hinaura)
+### Option 2
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
+|-|-|-|-|
+|- `tarifs`|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- Gratuit<br>- Adhérent<br>- Payant<br>- (autres ? 📝 à définir)|
+
+> exemple ? voir Hinaura
 
 ## services proposés
 
@@ -126,11 +148,11 @@ Exemple de services :
 ```
 Accès à un équipement informatique
 Accompagnement aux démarches administratives en ligne
-Évaluation de compétences numériques
 Acquisition de compétences numériques
+Évaluation de compétences numériques
+Pratiquer des activités récréatives numériques
 Vente de matériel informatique
 Stockage numérique sécurisé
-Pratiquer des activités récréatives numériques
 ```
 
 Exemple d'équipements à disposition : 
@@ -150,9 +172,7 @@ Tablette
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|- `labels_raw` (champ pour les labels brut fournie dans le CSV)|chaine de caractère, multi-valeur, avec mapping|- `APTIC, Aidants Connect, Label départemental`|**PLUSIEURS valeurs possibles**<br>- France Services<br>- Aidants Connect<br>- APTIC<br>- Fabriques de Territoire<br>- (autres ? 📝 à définir)|
-
-⚙️ champ après mapping: `labels`
+|- `labels`|chaine de caractère, multi-valeur, avec mapping|- `APTIC, Aidants Connect, Label départemental`|**PLUSIEURS valeurs possibles**<br>- France Services<br>- Aidants Connect<br>- APTIC<br>- Fabriques de Territoire<br>- (autres ? 📝 à définir)|
 
 ℹ️ Certaines valeurs, comme `Tiers-lieux` ou `EPN`, sont à mettre dans la colonne `type` 
 
@@ -168,9 +188,7 @@ Tablette
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|- `target_audience_raw` (champ pour le public cible brut fournie dans le CSV)|chaine de caractère, multi-valeur, avec mapping|- `Droits des étrangers` <br>- `Personnes en situation de handicap, Personnes en recherche d'emploi`|**PLUSIEURS valeurs possibles**<br>- Tout public<br>- Allocataires<br>- Demandeurs d'emploi<br>- Étrangers<br>- Familles<br>- -25 ans, Jeunes<br>- Personnes en situation de handicap<br>- Séniors|
-
-⚙️ champ après mapping: `target_audience`
+|- `public_cible`|chaine de caractère, multi-valeur, avec mapping|- `Droits des étrangers` <br>- `Personnes en situation de handicap, Personnes en recherche d'emploi`|**PLUSIEURS valeurs possibles**<br>- Tout public<br>- Allocataires<br>- Demandeurs d'emploi<br>- Étrangers<br>- Familles<br>- Jeunes<br>- Personnes en situation de handicap<br>- Séniors|
 
 ℹ️ Information au niveau du lieu. Le champs peut être différent à la maille service.
 
@@ -178,9 +196,7 @@ Tablette
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|- `support_access_raw` (champ pour le(s) modalité(s) d'accès brut fournie dans le CSV)|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- Accès libre<br>- Sur inscription ou rendez-vous<br>- Public cible uniquement<br>- Adhérents uniquement|
-
-⚙️ champ après mapping: `support_access`
+|- `modalites_acces`|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- Accès libre<br>- Sur inscription ou rendez-vous<br>- Public cible uniquement<br>- Adhérents uniquement|
 
 ℹ️ Information au niveau du lieu. Le champs peut être différent à la maille service.
 
@@ -188,9 +204,7 @@ Tablette
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|- `support_mode_raw` (champ pour le(s) modalité(s) d'accompagnement brut fournie dans le CSV)|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- Individuel, Personnalisé<br>- Collectif|
-
-⚙️ champ après mapping: `support_mode`
+|- `modalites_accompagnement`|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- Individuel, Personnalisé<br>- Collectif|
 
 ℹ️ Information au niveau du lieu. Le champs peut être différent à la maille service.
 
@@ -198,9 +212,7 @@ Tablette
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|- `accessibility_raw` (champ pour l'accessibilité brut fournie dans le CSV)|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- (📝 à définir)|
-
-⚙️ champ après mapping: `accessibility`
+|- `accessibilite`|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- (📝 à définir)|
 
 ## siret
 
@@ -212,28 +224,38 @@ Tablette
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|`status`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Centre social<br>- Public<br>- Privé<br>- Public / Privé<br>- Autre, Inconnu|
+|`statut`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Centre social<br>- Public<br>- Privé<br>- Public - Privé<br>- Autre, Inconnu|
 
 ## nature juridique
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|`legal_entity_type`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Association<br>- Collectivité locale ou territoriale<br>- Coopérative d'Activités et d'Entrepreneur·es (CAE)<br>- Établissement public de coopération intercommunale (EPCI)<br>- Établissement public à caractère industriel et commercial (EPIC)<br>- Établissement public à caractère scientifique, culturel et professionnel (EPSCP)<br>- Groupement d'intérêt public (GIP)<br>- Société par actions simplifiée (SAS)<br>- Société à responsabilité limitée (SARL)<br>- Société par actions simplifiée unipersonnelle (SASU)<br>- société coopérative d’intérêt collectif (SCIC)<br>- Société coopérative et participative (SCOP)<br>- Société publique locale (SPL)<br>- Autre, Inconnu|
+|`nature_juridique`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Association<br>- Collectivité locale ou territoriale<br>- Coopérative d'Activités et d'Entrepreneur·es (CAE)<br>- Établissement public de coopération intercommunale (EPCI)<br>- Établissement public à caractère industriel et commercial (EPIC)<br>- Établissement public à caractère scientifique, culturel et professionnel (EPSCP)<br>- Groupement d'intérêt public (GIP)<br>- Société par actions simplifiée (SAS)<br>- Société à responsabilité limitée (SARL)<br>- Société par actions simplifiée unipersonnelle (SASU)<br>- société coopérative d’intérêt collectif (SCIC)<br>- Société coopérative et participative (SCOP)<br>- Société publique locale (SPL)<br>- Autre, Inconnu|
 
 ## itinérant
+
+### Option 1
 
 > Si le lieu est itinérant, l'indiquer dans le csv dans une colonne spécifique, avec les détails (texte libre).
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`is_itinerant`|vrai ou faux|généré automatiquement<br>- `vrai` si la colonne n'est pas vide<br>- `faux` si la colonne n'existe pas ou est vide|
-|`itinerant_details` (si `itinerant_details` est vrai)|chaine de caractère|- ``|
+|`itinerant`|vrai ou faux|généré automatiquement<br>- `vrai` si la colonne n'est pas vide<br>- `faux` si la colonne n'existe pas ou est vide|
+|`itinerant_details` (si `itinerant` est vrai)|chaine de caractère|- ``|
+
+### Option 2
+
+> Si le lieu est itinérant, indiquer oui ou les détails (texte libre).
+
+|Nom actuel du champ|Type de valeur|Exemples de valeur|
+|-|-|-|-|
+|- `itinerant`|chaine de caractère|- ``<br>- `oui`<br>- `tous les Mardi dans un rayon de 15km`|
 
 ## contact : page facebook
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`contact_facebook_url`|chaine de caractère au format url|- `https://www.facebook.com/lacali.jeunesse`|
+|`contact_facebook`|chaine de caractère au format url|- `https://www.facebook.com/lacali.jeunesse`|
 
 ℹ️ Il y a aussi `contact_twitter_url` et `contact_youtube_url`. Vous avez un autre lien à rajouter ? dites-le nous !
 
@@ -241,7 +263,7 @@ Tablette
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|
 |-|-|-|
-|`supporting_structure_name`|chaine de caractère|- ``|
+|`structure_porteuse`|chaine de caractère|- ``|
 
 ## date de dernière mise à jour du lieu
 
