@@ -224,7 +224,7 @@ Tablette
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|`statut`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Public<br>- Privé<br>- Public / Privé<br>- Autre / Inconnu|
+|`statut`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Public<br>- Privé<br>- Public-privé<br>- Autre / Inconnu|
 
 ## nature juridique
 
