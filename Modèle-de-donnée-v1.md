@@ -65,7 +65,7 @@ Présenter une première version du modèle de donnée générique : les champs 
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|`type_lieu`|chaine de caractère, avec mapping|- `EPN`<br>- `msap`<br>- `Médiathèque`|**UNE SEULE valeur possible**<br>- Centre social<br>- Organisme de sécurité sociale (CAF, CPAM, CARSAT, MSA...)<br>- Tiers-lieu & coworking, FabLab<br>- Association<br>- Maison de quartier<br>- Point Information Médiation Multi Services (PIMMS)<br>- Maison de Service au Public (MSAP)<br>- Bibliothèque - Médiathèque<br>- Organisme de formations<br>- Pôle Emploi<br>- Commune (Ville, CCAS, Centre Culturel...)<br>- Intercommunalité (EPCI)<br>- Administration - Collectivité territoriale<br>- Département (UTPAS, MDS, MDSI, UTAS...)<br>- Préfecture, Sous-Préfecture<br>- Autre, Inconnu|
+|`type_lieu`|chaine de caractère, avec mapping|- `EPN`<br>- `msap`<br>- `Médiathèque`|**UNE SEULE valeur possible**<br>- Centre social<br>- Organisme de sécurité sociale (CAF, CPAM, CARSAT, MSA...)<br>- Tiers-lieu & coworking, FabLab<br>- Association<br>- Maison de quartier<br>- Point Information Médiation Multi Services (PIMMS)<br>- Maison de Service au Public (MSAP)<br>- Bibliothèque / Médiathèque<br>- Organisme de formations<br>- Pôle Emploi<br>- Commune (Ville, CCAS, Centre Culturel...)<br>- Intercommunalité (EPCI)<br>- Administration / Collectivité territoriale<br>- Département (UTPAS, MDS, MDSI, UTAS...)<br>- Préfecture, Sous-Préfecture<br>- Autre / Inconnu|
 
 ## adresse du lieu
 
@@ -224,13 +224,13 @@ Tablette
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|`statut`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Centre social<br>- Public<br>- Privé<br>- Public-privé<br>- Autre, Inconnu|
+|`statut`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Public<br>- Privé<br>- Public / Privé<br>- Autre / Inconnu|
 
 ## nature juridique
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|`nature_juridique`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Association<br>- Collectivité locale ou territoriale<br>- Coopérative d'Activités et d'Entrepreneur·es (CAE)<br>- Établissement public de coopération intercommunale (EPCI)<br>- Établissement public à caractère industriel et commercial (EPIC)<br>- Établissement public à caractère scientifique, culturel et professionnel (EPSCP)<br>- Groupement d'intérêt public (GIP)<br>- Société par actions simplifiée (SAS)<br>- Société à responsabilité limitée (SARL)<br>- Société par actions simplifiée unipersonnelle (SASU)<br>- société coopérative d’intérêt collectif (SCIC)<br>- Société coopérative et participative (SCOP)<br>- Société publique locale (SPL)<br>- Autre, Inconnu|
+|`nature_juridique`|chaine de caractère, avec mapping|- ``|**UNE SEULE valeur possible**<br>- Association<br>- Collectivité locale ou territoriale<br>- Coopérative d'Activités et d'Entrepreneur·es (CAE)<br>- Établissement public de coopération intercommunale (EPCI)<br>- Établissement public à caractère industriel et commercial (EPIC)<br>- Établissement public à caractère scientifique, culturel et professionnel (EPSCP)<br>- Groupement d'intérêt public (GIP)<br>- Société par actions simplifiée (SAS)<br>- Société à responsabilité limitée (SARL)<br>- Société par actions simplifiée unipersonnelle (SASU)<br>- société coopérative d’intérêt collectif (SCIC)<br>- Société coopérative et participative (SCOP)<br>- Société publique locale (SPL)<br>- Autre / Inconnu|
 
 ## itinérant
 
