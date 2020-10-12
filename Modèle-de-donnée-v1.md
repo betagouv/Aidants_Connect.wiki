@@ -204,7 +204,7 @@ Tablette
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|- `modalites_accompagnement`|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- Individuel, Personnalisé<br>- Collectif|
+|- `modalites_accompagnement`|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- Individuel<br>- Collectif|
 
 ℹ️ Information au niveau du lieu. Le champs peut être différent à la maille service.
 
