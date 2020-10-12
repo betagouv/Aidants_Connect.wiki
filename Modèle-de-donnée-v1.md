@@ -196,7 +196,7 @@ Tablette
 
 |Nom actuel du champ|Type de valeur|Exemples de valeur|Toutes les valeurs possibles actuellement|
 |-|-|-|-|
-|- `modalites_acces`|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- Accès libre<br>- Sur inscription ou rendez-vous<br>- Public cible uniquement<br>- Adhérents uniquement|
+|- `modalites_acces`|chaine de caractère, multi-valeur, avec mapping|- ``|**PLUSIEURS valeurs possibles**<br>- Accès libre<br>- Sur inscription ou rendez-vous<br>- Public cible<br>- Adhérents|
 
 ℹ️ Information au niveau du lieu. Le champs peut être différent à la maille service.
 
