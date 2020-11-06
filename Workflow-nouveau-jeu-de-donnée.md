@@ -9,6 +9,9 @@
 - le fichier de correspondance sera au format `csv`
 - exemple de fichier de correspondance [ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/table-schema-json/data/hub_francilin/hub_francilin_import_config.csv)
 - 3 colonnes : 
+  - `modele` : tous les champs du modèle de donnée
+  - `fichier` : les champs correspondants (si ils existent) dans le jeu de donnée reçu
+  - `commentaire` : texte libre pour détailler (si besoin) le format du champs en entrée, ou les raisons pour lesquels ce champs n'est pas exploitable (e.g. trop de valeurs, champs présent mais vide, etc)
 
 **Etape 3 : Script pour transformer le jeu de donnée en jeu de donnée au bon format**
 - Ce script fait appel à des API externes (Base Adresse Nationale, OpenStreetMap) pour proprifier/homogénéiser le jeu de données en entrée
