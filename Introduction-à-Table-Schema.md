@@ -1,13 +1,22 @@
 # Table Schema
 
-https://schema.data.gouv.fr/
+Qu'est-ce qu'un schéma ?
+> Les schémas de données permettent de décrire des modèles de données : quels sont les différents champs, comment sont représentées les données, quelles sont les valeurs possibles etc.
+> Synonymes : modèle de données, modèle logique de données, schéma.
+
+Quels bénéfices pour les jeux de données respectant le schéma de données ?
+> - Le jeu de données créé peut être facilement croisé avec d’autres jeux de données conformes au schéma de données utilisé ;
+> - L’interopérabilité des données et leur croisement est simplifié ;
+> - Si le jeu de données que vous créez est une agrégation de plusieurs fichiers produits par différents acteurs, la formalisation et le partage d’un schéma de données facilite le travail d’agrégation des données - ce schéma devient donc un standard pour votre communauté ;
+> - La formalisation d’un schéma de données assure une pérennité des fichiers dans le temps ;
+> - La documentation d’un schéma de données existant est déjà rédigée et accessible.
 
 ## Guides
 
-Etalab: Créer des schémas de données
+Etalab : Créer des schémas de données
 - https://guides.etalab.gouv.fr/producteurs-schemas/
 
-Spec
+Frictionless : Spec technique
 - https://specs.frictionlessdata.io/table-schema/
 
 ## Outils
@@ -39,6 +48,10 @@ frictionless validate --schema data/schema/schema.json data/schema/exemple-valid
 
 ## Exemples de modèles de données (schema.json)
 
+Répertoires de schémas français
+https://schema.data.gouv.fr/
+
+Autres exemples
 - https://github.com/etalab/schema.data.gouv.fr/tree/master/aggregateur/data
 - https://github.com/etalab/schema-stationnement
 - https://git.opendatafrance.net/scdl/marches-publics/-/blob/master/schema.json
