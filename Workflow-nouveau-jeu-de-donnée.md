@@ -1,3 +1,5 @@
+Octobre-Novembre 2020 / Raphael ODINI
+
 ## Prérequis : avoir défini un modèle de donnée au format schema.json
 
 - v1 du modèle de donnée accessible [ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/table-schema-json/data/schema/schema.json)
