@@ -19,7 +19,7 @@
 |Hub MedNum BFC|La cartographie des lieux de médiation numérique|642|[ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/hub/hub_mednum_bfc/2020-07-09_BFC-TERNUM_export_transformed.csv)|
 |Hub RhinOcc|Lieux d’inclusion numérique en Occitanie|409|[ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/hub/hub_rhinocc/RHINOCC-carto-BDD_export_transformed.csv)|
 |Hub Les Assembleurs (Siilab)|Cartographie régionale des ressources numériques en Hauts-de-France|1259|[ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/hub/hub_les_assembleurs/siilab-hdf_export_transformed.csv)|
-|Hub du Sud|Lieux de médiation|127|[ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/hub/hub_sud/Copie%20de%20Lieux%20M%C3%A9diation_fablab_SudLab_LABELS_transformed.csv)|
+|Hub du Sud|Lieux de médiation|127|[ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/hub/hub_du_sud/Copie%20de%20Lieux%20M%C3%A9diation_fablab_SudLab_LABELS_transformed.csv)|
 
 ### Echelle : Région
 
