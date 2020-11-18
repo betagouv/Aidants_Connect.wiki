@@ -4,7 +4,7 @@
 
 ## Prérequis : avoir défini un modèle de donnée au format schema.json
 
-- v1 du modèle de donnée accessible [ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/table-schema-json/data/schema/schema.json)
+- v1 du modèle de donnée accessible [ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/schema/schema.json)
 - documentation générale sur Table Schema [ici](https://github.com/betagouv/Aidants_Connect_Carto/wiki/Introduction-%C3%A0-Table-Schema)
 
 ## Etape 1 : Réception du jeu de données du fournisseur de données
