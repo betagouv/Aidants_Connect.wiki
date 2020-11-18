@@ -19,8 +19,8 @@
 
 ### Echelle : Région
 
-- [Région Auvergne-Rhône-Alpes : Espaces Numériques en Auvergne]
-- [Région Auvergne-Rhône-Alpes : FabLab : Laboratoires de fabrication numérique en Auvergne]
-- [Région Corse : Carte des Espaces de Médiation Numérique (EPN) de Corse]
-- [Région Corse : Espaces de coworking de Corse]
-- [Région Normandie : Espaces publics numériques]
+- [Région Auvergne-Rhône-Alpes : Espaces Numériques en Auvergne (134 lieux)](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/region_auvergne/espaces_numeriques_en_auvergne_transformed.csv)
+- [Région Auvergne-Rhône-Alpes : FabLab : Laboratoires de fabrication numérique en Auvergne (7 lieux)](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/region_auvergne/fablab__laboratoires_de_fabrication_numerique_en_auvergne_transformed.csv)
+- [Région Corse : Carte des Espaces de Médiation Numérique (EPN) de Corse (22 lieux)](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/region_corse/carte-des-epn-de-corse_transformed.csv)
+- [Région Corse : Espaces de coworking de Corse (9 lieux)](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/region_corse/espaces-de-coworking-de-corse_transformed.csv)
+- [Région Normandie : Espaces publics numériques (118 lieux)](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/region_normandie/GEO_NUM_DAN_SRTN_espaces_publics_numeriques_transformed.csv)
