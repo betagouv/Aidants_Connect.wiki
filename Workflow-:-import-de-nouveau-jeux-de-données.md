@@ -14,7 +14,7 @@
 ## Etape 2 : Création d’un fichier de correspondance (jeu de donnée <—> modèle de donnée)
 
 - le fichier de correspondance sera au format `csv`
-- exemple de fichier de correspondance [ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/hub_francilin/hub_francilin_import_config.csv)
+- exemple de fichier de correspondance [ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/hub/hub_francilin/hub_francilin_import_config.csv)
 - fichier vide pour se servir de base : à dupliquer et remplir [ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/blank_import_config.csv)
 - 3 colonnes : 
   - `modele` : tous les champs du modèle de donnée
@@ -31,7 +31,7 @@ Quelques subtilités :
 - `python manage.py transform_data_set_csv <fichier de correspondance>`
 ```
 // Exemples d'usage
-python manage.py transform_data_set_csv data/hub_abc/hub_abc_import_config.csv
+python manage.py transform_data_set_csv data/hub/hub_abc/hub_abc_import_config.csv
 ```
 
 Une fois le jeu de donnée transformé, on peut le valider grâce à des outils comme [Validata](https://go.validata.fr/table-schema?schema_url=https%3A%2F%2Fraw.githubusercontent.com%2Fbetagouv%2FAidants_Connect_Carto%2Fmaster%2Fdata%2Fschema%2Fschema.json)
