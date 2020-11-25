@@ -1,5 +1,3 @@
-# Devops
-
 ## Github
 
 Ici :)
