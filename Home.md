@@ -26,7 +26,7 @@ voir aussi la page [Liste des jeux de données](Liste-des-jeux-de-données).
 
 Nous avons défini une première version d'un modèle de donnée "des lieux de l'inclusion numérique".
 - La version actuelle du schema se trouve dans le dossier [/schema](https://github.com/betagouv/Aidants_Connect_Carto/tree/master/schema) du code.
-- Une description détaillée (champ par champ) du modèle de donnée est accessible sur la page [Schéma : description du modèle de donnée (v1)](Schéma-:-détails-du-modèle-de-donnée-(v1))
+- Une description détaillée (champ par champ) du modèle de donnée est accessible sur la page [Schéma : description du modèle de donnée (v1)](Schéma-:-description-du-modèle-de-donnée-(v1))
 
 Ce schéma respecte le standard Table Schema. Pour en savoir plus, voir la page [Schéma : introduction à Table Schema](Schéma-:-introduction-à-Table-Schema).
 
