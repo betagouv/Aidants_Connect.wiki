@@ -1,3 +1,8 @@
+## Stack technique
+
+- Backend : Python (Django) + PostgreSQL
+- Frontend : Templates HTML dans Django, quelques librairies JS comme Leaflet, FullCalendar ou YoHours (sur certaines pages)
+
 ## Github
 
 - Code : https://github.com/betagouv/Aidants_Connect_Carto
