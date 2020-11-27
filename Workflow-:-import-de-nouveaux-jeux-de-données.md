@@ -16,12 +16,12 @@
 - le fichier de correspondance sera au format `csv`
 - exemple de fichier de correspondance [ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/hub/hub_francilin/hub_francilin_import_config.csv)
 - fichier vide pour se servir de base : à dupliquer et remplir [ici](https://github.com/betagouv/Aidants_Connect_Carto/blob/master/data/blank_import_config.csv)
-- 3 colonnes : 
+- 3 colonnes :
   - `modele` : tous les champs du modèle de donnée
   - `fichier` : les champs correspondants (si ils existent) dans le jeu de donnée reçu
   - `commentaire` : texte libre pour détailler (si besoin) le format du champs en entrée, ou les raisons pour lesquels ce champs n'est pas exploitable (e.g. trop de valeurs, champs présent mais vide, etc)
 
-Quelques subtilités : 
+Quelques subtilités :
 - Il est possible d'avoir autant de champs `_meta_` que possible
 - Pour mettre une valeur en dure lors de l'import, l'entourer de `///` (exemple : `"labels": "///France Services///"`)
 
@@ -29,27 +29,34 @@ Quelques subtilités :
 
 - Ce script fait appel à des API externes (Base Adresse Nationale, OpenStreetMap) pour proprifier/homogénéiser le jeu de données en entrée
 - `python manage.py transform_data_set_csv <fichier de correspondance>`
+
 ```
 // Exemples d'usage
 python manage.py transform_data_set_csv data/hub/hub_abc/hub_abc_import_config.csv
 ```
 
-Une fois le jeu de donnée transformé, on peut le valider grâce à des outils comme [Validata](https://go.validata.fr/table-schema?schema_url=https%3A%2F%2Fraw.githubusercontent.com%2Fbetagouv%2FAidants_Connect_Carto%2Fmaster%2Fdata%2Fschema%2Fschema.json)
+Une fois le jeu de donnée transformé, on peut le valider grâce à des outils comme [Validata](https://go.validata.fr/table-schema?schema_url=https%3A%2F%2Fraw.githubusercontent.com%2Fbetagouv%2FAidants_Connect_Carto%2Fmaster%2Fschema%2Fschema.json)
 
 ## Etape 4 : Script d'import du jeu de données dans l'outil de cartographie nationale actuel
 
-- `python manage.py transform_data_set_csv <fichier de correspondance>`
+- Ce script va importer le jeu de données transformé dans la base de donnée de l'application https://carto.aidantsconnect.beta.gouv.fr
+- Ce script doit être lancé sur l'instance de production de l'application
+- `python manage.py load_transformed_data_set_csv <fichier de correspondance>`
+
 ```
 // Exemples d'usage
-python manage.py load_transformed_data_set_csv data/hub_abc/hub_abc_import_config.csv
+python manage.py load_transformed_data_set_csv data/hub/hub_abc/hub_abc_import_config.csv
 ```
 
 ## Etape 5 : Partage du jeu de données en open data, import dans d'autres applications
 
-TBD
+à définir
 
 Exemples : DataGouv, ApiViz
 
 ## Pistes d'amélioration
 
-- Rendre l'étape de transformation d'un jeu de donnée transparente, et proposer un interface pour permettre aux fournisseurs de données de le réaliser eux-mêmes.
+- Rendre plus transparente l'étape 3 de transformation d'un jeu de donnée
+  - extraire complètement le script de l'application
+  - proposer un interface pour permettre aux fournisseurs de données de le réaliser eux-mêmes
+  - être plus clair sur les valeurs attendues/possibles de chaque champs
